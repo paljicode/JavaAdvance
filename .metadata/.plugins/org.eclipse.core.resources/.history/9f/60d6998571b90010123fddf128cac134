@@ -1,0 +1,43 @@
+package com.example.optional;
+
+import java.util.Optional;
+
+/*The Java Optional class, introduced in Java 8, is a container object which may or may not contain a non-null value.
+ *It helps in avoiding NullPointerException and writing more expressive, safe code when dealing with potentially null values.*/
+
+public class OptionalFullDemo {
+
+	public static void main(String[] args) {
+
+		// Example 1: Creating Optionals
+		Optional<String> emptyOptional = Optional.empty(); // Empty Optional
+		Optional<String> nonNullOptional = Optional.of("Hello"); // Non-null Optional
+		Optional<String> nullableOptional = Optional.ofNullable(getNullable());// Nullable Optional
+
+		// Example 2: Checking if value present and retrieving it
+
+		if (nonNullOptional.isPresent()) {
+			System.out.println("Value is present :" + nonNullOptional.get());
+		} else {
+			System.out.println("Value is not present");
+		}
+
+		// Example 3: Using ifPresent() to act only if present
+		nullableOptional.ifPresent(value -> System.out.println("NullableValue :" + value));
+
+		// Example 4: Providing default values
+		String value1 = emptyOptional.orElse("Default Value");
+		System.out.println("Value1 (orElse): " + value1);
+
+		String value2 = emptyOptional.orElseGet(() -> "Generated Default");
+		System.out.println("Value2 (orElseGet): " + value2);
+	}
+
+	// Helper method - may return null
+
+	private static String getNullable() {
+
+		return null;
+	}
+
+}
